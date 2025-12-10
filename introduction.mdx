@@ -1,0 +1,111 @@
+---
+title: Introduction to Capillary Documentation
+description: An overview of Capillary's product suite for customer loyalty, engagement, analytics, and data management, along with how to navigate this documentation hub.
+---
+
+## Overview
+
+Capillary empowers businesses with a comprehensive suite of tools for customer loyalty, engagement, analytics, and data management. As a leading technology company, Capillary helps you build lasting customer relationships through personalized experiences, data-driven insights, and seamless integrations. This documentation hub serves as your central resource for implementing and optimizing Capillary's platforms, including detailed guides, API references, and best practices.
+
+Whether you manage loyalty programs, orchestrate omnichannel campaigns, or analyze customer behavior, you find everything needed to succeed here.
+
+## Key Products
+
+Explore Capillary's core offerings designed to transform your customer strategies.
+
+<Columns cols={2}>
+  <Card title="Loyalty+" icon="star" href="/docs/loyalty">
+    Build and manage scalable loyalty programs with points, tiers, and rewards. Integrate with POS systems and e-commerce platforms for real-time redemption.
+  </Card>
+  <Card title="Engage+" icon="message-circle" href="/docs/engage">
+    Deliver personalized campaigns across email, SMS, push notifications, and in-app messaging. Automate journeys based on customer behavior.
+  </Card>
+</Columns>
+
+<Columns cols={2}>
+  <Card title="Insights+" icon="bar-chart-3" href="/docs/insights">
+    Gain actionable analytics on customer lifetime value, churn prediction, and segment performance. Visualize trends with interactive dashboards.
+  </Card>
+  <Card title="Capillary Data Platform" icon="database" href="/docs/data-platform">
+    Unify customer data from multiple sources into a single CDP. Enable real-time segmentation and activation for personalized marketing.
+  </Card>
+</Columns>
+
+## Documentation Structure
+
+This site organizes content by product and use case to help you navigate efficiently.
+
+- **Guides**: Step-by-step tutorials for setup and common workflows.
+- **API Reference**: Complete endpoints, parameters, and examples.
+- **Integrations**: Connectors for Shopify, Salesforce, and more.
+- **Best Practices**: Tips for optimization and scaling.
+
+Use the sidebar for quick access. Search functionality lets you find specific topics instantly.
+
+<Callout kind="tip">
+  Bookmark product-specific sections for faster reference during implementation.
+</Callout>
+
+## Quick Start
+
+Get up and running in minutes with these essential steps.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Sign up at the Capillary portal and verify your email.
+  </Step>
+  <Step title="Generate API Key" icon="key">
+    Navigate to the developer console to create your first `{API_KEY}`.
+  </Step>
+  <Step title="Test Integration" icon="play">
+    Use this sample to authenticate:
+
+    <CodeGroup tabs="JavaScript,Python">
+      ```javascript
+      const response = await fetch('https://api.capillarytech.com/v1/auth', {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${API_KEY}` }
+      });
+      ```
+      ```python
+      import requests
+      response = requests.post('https://api.capillarytech.com/v1/auth',
+                               headers={'Authorization': f'Bearer {API_KEY}'})
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Explore Dashboard" icon="monitor">
+    Log in to your product dashboard and configure your first campaign or loyalty rule.
+  </Step>
+</Steps>
+
+## Support and Resources
+
+Capillary provides multiple channels to assist you at every stage.
+
+<Tabs>
+  <Tab title="Documentation" icon="book-open">
+    Self-serve with guides, API docs, and code samples.
+  </Tab>
+  <Tab title="Community Forum" icon="users">
+    Ask questions and share solutions with other users.
+  </Tab>
+  <Tab title="Support Portal" icon="headphones">
+    Submit tickets for technical assistance (response `<24h` for premium plans).
+  </Tab>
+  <Tab title="Contact Sales" icon="phone">
+    Schedule a demo or consult with our team for enterprise needs.
+  </Tab>
+</Tabs>
+
+<ExpandableGroup>
+  <Expandable title="Additional Resources" default-open="false">
+    - [Developer Portal](https://dev.capillarytech.com)
+    - [Release Notes](/changelog)
+    - [Case Studies](/case-studies)
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="info">
+  New to Capillary? Start with the Loyalty+ quickstart guide for immediate value.
+</Callout>

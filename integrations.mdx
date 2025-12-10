@@ -1,0 +1,149 @@
+---
+title: Integrations Guide
+description: Instructions for connecting Capillary products with third-party services, e-commerce platforms, and custom systems.
+---
+
+## Overview
+
+Capillary offers seamless integrations with popular e-commerce platforms, CRM systems, and marketing tools. You connect Loyalty+, Engage+, Insights+, and the Capillary Data Platform to third-party services using APIs, webhooks, and pre-built connectors. This guide walks you through popular integrations, setup processes, webhook configuration, and synchronization best practices to ensure real-time data flow and optimal performance.
+
+## Popular Integrations
+
+Discover ready-to-use connectors for common platforms. Select an integration to get started.
+
+<Columns cols={3}>
+  <Card title="Shopify" icon="shopping-cart" href="/docs/integrations/shopify">
+    Sync customer data, loyalty points, and orders between Shopify and Capillary Loyalty+.
+  </Card>
+  <Card title="Salesforce" icon="database" href="/docs/integrations/salesforce">
+    Integrate customer profiles and engagement data with Salesforce CRM.
+  </Card>
+  <Card title="Klaviyo" icon="mail" href="/docs/integrations/klaviyo">
+    Trigger personalized campaigns using Capillary Insights+ data in Klaviyo.
+  </Card>
+</Columns>
+
+<Card title="Custom API" icon="code" href="/docs/integrations/custom" horizontal>
+  Build tailored integrations for proprietary systems.
+</Card>
+
+## Step-by-Step Integration Process
+
+Follow these steps to connect any Capillary product to a third-party service.
+
+<Steps>
+  <Step title="Generate API Keys" icon="key">
+    Log in to your Capillary dashboard. Navigate to **Settings > API Access** and create a new key for the target product (e.g., Loyalty+).
+
+    <CodeGroup tabs="Dashboard,cURL">
+    ```bash
+    curl -X POST https://api.capillarytech.com/v1/api-keys \
+      -H "Authorization: Bearer YOUR_MASTER_TOKEN" \
+      -d '{"product": "loyalty", "permissions": ["read", "write"]}'
+    ```
+    ```json
+    {
+      "api_key": "cap_abc123xyz...",
+      "product": "loyalty"
+    }
+    ```
+    </CodeGroup>
+  </Step>
+
+  <Step title="Configure Endpoint" icon="settings">
+    In your third-party app, add the Capillary endpoint: `https://api.capillarytech.com/v2/{product}/webhooks`.
+  </Step>
+
+  <Step title="Test Connection" icon="zap">
+    Send a test event and verify data sync in Capillary Insights+.
+  </Step>
+
+  <Step title="Go Live" icon="rocket">
+    Enable production mode and monitor sync logs.
+  </Step>
+</Steps>
+
+## Webhook Setup and Events
+
+Capillary webhooks notify your systems of key events like customer signups or point redemptions. Configure them per product.
+
+<Tabs>
+  <Tab title="Loyalty+" icon="award">
+    Listen for loyalty events such as `points_earned` and `points_redeemed`.
+
+    <Request tabs="cURL,JavaScript" show-lines="true">
+    ```bash
+    curl -X POST YOUR_WEBHOOK_URL \
+      -H "Content-Type: application/json" \
+      -H "Capillary-Signature: {signature}" \
+      -d '{
+        "event": "points_earned",
+        "customer_id": "cust_12345",
+        "points": 100,
+        "timestamp": "2024-01-15T10:30:00Z"
+      }'
+    ```
+    ```javascript
+    const express = require('express');
+    const app = express();
+    app.post('/webhook/loyalty', (req, res) => {
+      console.log('Event:', req.body.event);
+      res.status(200).send('OK');
+    });
+    ```
+    </Request>
+  </Tab>
+
+  <Tab title="Engage+" icon="message-circle">
+    Handle campaign events like `campaign_sent` and `email_opened`.
+
+    <Response tabs="200,400">
+    ```json
+    {
+      "status": "success",
+      "event": "campaign_sent",
+      "campaign_id": "camp_67890",
+      "recipients": 2500
+    }
+    ```
+
+    ```json
+    {
+      "error": "Invalid signature",
+      "code": 400
+    }
+    ```
+    </Response>
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Always verify webhook signatures using the `Capillary-Signature` header to prevent tampering. Use HMAC-SHA256 with your API secret.
+</Callout>
+
+## Best Practices for Data Synchronization
+
+Ensure reliable data flow with these guidelines.
+
+- **Batch Updates**: Send data in batches of `<1000` records to avoid rate limits.
+- **Idempotency**: Use unique `transaction_id` fields to handle retries.
+- **Error Handling**: Implement exponential backoff for failed syncs.
+
+<Expandable title="Advanced Sync Flow" default-open="false">
+```mermaid
+sequenceDiagram
+    Client->>Capillary: Customer Signup
+    Capillary->>Webhook: Notify Endpoint
+    Webhook->>YourApp: Process Event
+    YourApp->>Capillary: Acknowledge
+    Note over Client,Capillary: Real-time sync complete
+```
+</Expandable>
+
+| Practice | Benefit | Example |
+|----------|---------|---------|
+| Use Webhooks | Real-time updates | Loyalty point changes |
+| Poll APIs Sparingly | Reduce costs | Daily analytics sync |
+| Encrypt Payloads | Security | HTTPS + signatures |
+
+Monitor integration health in the Capillary dashboard under **Integrations > Status**. For custom needs, contact support@capillarytech.com.

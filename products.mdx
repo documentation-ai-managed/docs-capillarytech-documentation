@@ -1,0 +1,124 @@
+---
+title: Capillary Product Suite
+description: High-level concepts and core capabilities of Capillary's platforms, including loyalty management, customer engagement, analytics, and data handling.
+---
+
+## Overview
+
+Capillary offers a comprehensive suite of platforms designed to enhance customer loyalty, engagement, analytics, and data management. You can leverage these tools to build personalized experiences, retain customers, and derive actionable insights from your data. The core platforms—Loyalty+, Engage+, Insights+, and Capillary Data Platform—integrate seamlessly to power your customer-centric strategies.
+
+<Columns cols={2}>
+  <Card title="Loyalty+" icon="award" href="/docs/loyalty">
+    Manage customer retention programs with points, tiers, and rewards. Track engagement and redeem incentives effortlessly.
+  </Card>
+  <Card title="Engage+" icon="message-circle" href="/docs/engage">
+    Deliver personalized campaigns via email, SMS, and push notifications. Automate interactions based on customer behavior.
+  </Card>
+  <Card title="Insights+" icon="bar-chart-3" href="/docs/insights">
+    Access advanced analytics and reporting. Visualize trends, segment customers, and measure campaign performance.
+  </Card>
+  <Card title="Capillary Data Platform" icon="database" href="/docs/data-platform">
+    Unify customer data from multiple sources. Ensure clean, real-time data flows across all Capillary platforms.
+  </Card>
+</Columns>
+
+## Platform Capabilities
+
+Each platform addresses specific needs while integrating with the others for a unified ecosystem.
+
+<Tabs>
+  <Tab title="Loyalty+" icon="award">
+    Build loyalty programs with tiered rewards and redemption rules. You configure points accrual based on purchases or actions.
+
+    <CodeGroup tabs="JavaScript,Python">
+      ```javascript
+      const response = await fetch('https://api.capillarytech.com/loyalty/points/accrue', {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer YOUR_TOKEN' },
+        body: JSON.stringify({
+          customerId: 'cust_12345',
+          points: 100,
+          transactionId: 'txn_67890'
+        })
+      });
+      ```
+      ```python
+      import requests
+      response = requests.post(
+          'https://api.capillarytech.com/loyalty/points/accrue',
+          headers={'Authorization': 'Bearer YOUR_TOKEN'},
+          json={
+              'customerId': 'cust_12345',
+              'points': 100,
+              'transactionId': 'txn_67890'
+          }
+      )
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Engage+" icon="message-circle">
+    Segment customers and trigger omnichannel campaigns. Personalize content using real-time data.
+
+    ```mermaid
+    sequenceDiagram
+        Customer->>Engage+: Trigger Event
+        Engage+->>Data Platform: Fetch Profile
+        Data Platform->>Engage+: Return Data
+        Engage+->>Customer: Send Personalized Message
+    ```
+  </Tab>
+  <Tab title="Insights+" icon="bar-chart-3">
+    Generate reports on loyalty metrics and engagement ROI. Use dashboards to monitor key performance indicators.
+
+    <Callout kind="tip">
+      Schedule automated reports to your dashboard for weekly insights.
+    </Callout>
+  </Tab>
+  <Tab title="Data Platform" icon="database">
+    Ingest data from CRM, POS, and e-commerce. Cleanse and unify profiles for accurate targeting.
+  </Tab>
+</Tabs>
+
+## Getting Started
+
+Follow these steps to integrate the Capillary suite into your operations.
+
+<Steps>
+  <Step title="Set Up Account" icon="user-plus">
+    Create your Capillary account and select platforms. Configure API keys for authentication.
+  </Step>
+  <Step title="Connect Data Sources" icon="link">
+    Link your CRM, POS, and other systems to the Data Platform.
+  </Step>
+  <Step title="Configure Loyalty Program" icon="settings">
+    Define tiers, points rules, and rewards in Loyalty+.
+  </Step>
+  <Step title="Launch Campaigns" icon="rocket">
+    Build your first engagement campaign in Engage+ and monitor via Insights+.
+  </Step>
+</Steps>
+
+## Comparison
+
+| Platform          | Primary Focus              | Key Integrations          | Use Case Example                  |
+|-------------------|----------------------------|---------------------------|-----------------------------------|
+| Loyalty+         | Retention & Rewards       | Engage+, Data Platform   | Points-based membership program  |
+| Engage+          | Personalization & Campaigns| Loyalty+, Insights+      | Birthday SMS with rewards        |
+| Insights+        | Analytics & Reporting     | All platforms            | Campaign ROI dashboard           |
+| Data Platform    | Data Unification          | All platforms            | Customer 360 profile merging     |
+
+<Expandable title="Advanced Integrations" default-open="false">
+  For custom workflows, use webhooks to sync events across platforms. Example payload:
+
+  ```json
+  {
+    "event": "loyalty.points.earned",
+    "customerId": "cust_12345",
+    "points": 100
+  }
+  ```
+</Expandable>
+
+<Callout kind="info">
+  All platforms share a unified API base URL: `https://api.capillarytech.com`. Start with sandbox environment for testing.
+</Callout>

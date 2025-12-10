@@ -1,0 +1,152 @@
+---
+title: Getting Started with Capillary
+description: A step-by-step guide to set up your Capillary account, access the platforms, and begin integrating into your business.
+---
+
+## Overview
+
+Capillary provides loyalty, engagement, analytics, and data management solutions through platforms like Loyalty+, Engage+, Insights+, and the Capillary Data Platform. Follow these steps to create your account, set up your platforms, navigate the dashboard, and start your first integration. This guide ensures you go live quickly.
+
+<Callout kind="tip">
+  Prepare your business details like company name, email, and phone number before starting.
+</Callout>
+
+## Create and Access Your Account
+
+Begin by signing up for a Capillary account.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit the Capillary portal at `https://portal.capillarytech.com` and click **Sign Up**.
+
+    Fill in your details:
+    - Email address
+    - Company name
+    - Password (minimum 12 characters)
+
+    Verify your email via the confirmation link.
+  </Step>
+  <Step title="Log In" icon="log-in">
+    Return to the portal and enter your credentials.
+
+    Enable two-factor authentication (2FA) for security.
+  </Step>
+  <Step title="Dashboard Access" icon="layout">
+    After login, you land on the main dashboard. Select your region (e.g., North America, APAC).
+  </Step>
+</Steps>
+
+## Explore Capillary Platforms
+
+Navigate core products from the left sidebar.
+
+<Columns cols={2}>
+  <Card title="Loyalty+" icon="award" href="/docs/loyalty">
+    Manage customer rewards and points programs.
+  </Card>
+  <Card title="Engage+" icon="message-circle" href="/docs/engage">
+    Run personalized campaigns and notifications.
+  </Card>
+  <Card title="Insights+" icon="bar-chart-3" href="/docs/insights">
+    Analyze customer behavior and trends.
+  </Card>
+  <Card title="Data Platform" icon="database" href="/docs/data-platform">
+    Handle unified customer data storage.
+  </Card>
+</Columns>
+
+## Initial Platform Setup
+
+Configure your first platform using these platform-specific instructions.
+
+<Tabs>
+  <Tab title="Loyalty+" icon="award">
+    Create your first loyalty program:
+
+    1. Go to **Loyalty > Programs**.
+    2. Click **New Program**.
+    3. Set name (e.g., "VIP Rewards") and rules (e.g., 1 point per `{USD}`10 spent).
+
+    <CodeGroup tabs="cURL,JavaScript">
+    ````bash
+    curl -X POST https://api.capillarytech.com/v2/loyalty/programs \
+      -H "Authorization: Bearer {YOUR_API_KEY}" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "name": "VIP Rewards",
+        "pointsPerDollar": 1
+      }'
+    ````
+    ````javascript
+    const response = await fetch('https://api.capillarytech.com/v2/loyalty/programs', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${YOUR_API_KEY}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        name: 'VIP Rewards',
+        pointsPerDollar: 1
+      })
+    });
+    ````
+    </CodeGroup>
+  </Tab>
+  <Tab title="Engage+" icon="message-circle">
+    Set up your first campaign template.
+  </Tab>
+</Tabs>
+
+## First Integration Steps
+
+Integrate Capillary into your e-commerce or app.
+
+<Steps>
+  <Step title="Get API Credentials" icon="key">
+    Navigate to **Settings > API Keys**. Generate a key for production.
+  </Step>
+  <Step title="Test API Connection" icon="zap">
+    Use this request to verify access:
+
+    <Request tabs="cURL,Python" show-lines="true">
+    ````bash
+    curl -X GET https://api.capillarytech.com/v2/customers \
+      -H "Authorization: Bearer {YOUR_API_KEY}"
+    ````
+    ````python
+    import requests
+    response = requests.get(
+      'https://api.capillarytech.com/v2/customers',
+      headers={'Authorization': f'Bearer {YOUR_API_KEY}'}
+    )
+    ````
+    </Request>
+
+    Expect a response like:
+
+    <Response tabs="200">
+    ```json
+    {
+      "customers": [
+        {
+          "id": "cust_123",
+          "name": "John Doe",
+          "loyaltyPoints": 150
+        }
+      ]
+    }
+    ```
+    </Response>
+  </Step>
+  <Step title="Sync Customer Data" icon="users">
+    Implement webhook or batch sync for real-time updates.
+  </Step>
+</Steps>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+  - **Login fails?** Check email verification and reset password.
+  - **API 401 error?** Regenerate `{YOUR_API_KEY}` and ensure it's active.
+  - **Region mismatch?** Update in account settings.
+</Expandable>
+
+You're now ready to build with Capillary. Next, dive into specific platform docs via the sidebar cards.

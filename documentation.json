@@ -1,0 +1,93 @@
+{
+  "name": "Capillarytech Documentation",
+  "initialRoute": "introduction",
+  "colors": {
+    "light": {
+      "brand": "#caa71f"
+    },
+    "dark": {
+      "brand": "#d7bd57"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "icon": "book",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "icon": "rocket",
+            "pages": [
+              {
+                "title": "Introduction",
+                "path": "introduction",
+                "icon": "home"
+              },
+              {
+                "title": "Getting Started",
+                "path": "getting-started",
+                "icon": "play"
+              }
+            ]
+          },
+          {
+            "group": "Products",
+            "icon": "grid",
+            "pages": [
+              {
+                "title": "Capillary Products Overview",
+                "path": "products",
+                "icon": "layers"
+              }
+            ]
+          },
+          {
+            "group": "Guides",
+            "icon": "compass",
+            "pages": [
+              {
+                "title": "Integrations",
+                "path": "integrations",
+                "icon": "link"
+              }
+            ]
+          },
+          {
+            "group": "API Overview",
+            "icon": "file-text",
+            "pages": [
+              {
+                "title": "API Reference Overview",
+                "path": "api-reference",
+                "icon": "code"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "icon": "code",
+        "groups": [
+          {
+            "group": "Endpoints",
+            "icon": "terminal",
+            "openapi": "openapi.yaml"
+          }
+        ]
+      },
+      {
+        "tab": "Changelog",
+        "icon": "clock",
+        "pages": [
+          {
+            "title": "Release History",
+            "path": "changelog",
+            "icon": "history"
+          }
+        ]
+      }
+    ]
+  }
+}

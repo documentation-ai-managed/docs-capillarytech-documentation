@@ -1,0 +1,131 @@
+---
+title: Changelog
+description: Version history of Capillary Documentation, highlighting updates, new features, and changes to products and APIs.
+---
+
+## Overview
+
+Stay informed about the latest updates to Capillary Documentation. You find version histories for our products including Loyalty+, Engage+, Insights+, and Capillary Data Platform. Review new features, API changes, improvements, bug fixes, and known issues here.
+
+<Columns cols={2}>
+  <Card title="Loyalty+" icon="award" href="/docs/loyalty">
+    Track customer rewards and redemption flows.
+  </Card>
+  <Card title="Engage+" icon="message-circle" href="/docs/engage">
+    Manage omnichannel campaigns and personalization.
+  </Card>
+  <Card title="Insights+" icon="bar-chart-3" href="/docs/insights">
+    Access analytics dashboards and reports.
+  </Card>
+  <Card title="Data Platform" icon="database" href="/docs/data-platform">
+    Handle unified customer data integration.
+  </Card>
+</Columns>
+
+## Recent Releases
+
+Review the most significant updates across our documentation and products.
+
+<Update label="2024-10-15" description="v2.3.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added Loyalty+ API endpoints for tiered rewards: `POST /v2/loyalty/tiers/promote`
+- Introduced Engage+ real-time personalization with webhook support
+
+## Improvements
+
+- Enhanced Insights+ dashboard performance for queries `<1s`
+- Updated Data Platform schema docs with new customer profile fields
+
+## Bug Fixes
+
+- Fixed authentication token refresh in all SDKs
+- Resolved pagination issues in `/v2/customers` endpoint
+
+</Update>
+
+<Update label="2024-09-20" description="v2.2.1" tags={["bugfix", "security"]}>
+
+## Security Updates
+
+- Patched potential XSS in Engage+ template editor
+- Strengthened API rate limiting to `>5000 req/min`
+
+## Bug Fixes
+
+- Corrected error handling in Insights+ export CSV generation
+- Fixed Data Platform connector timeouts for large datasets
+
+</Update>
+
+<Update label="2024-08-05" description="v2.2.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Loyalty+ gamification module with leaderboards API: `GET /v2/loyalty/leaderboards`
+- Engage+ A/B testing integration with Insights+
+
+## Breaking Changes
+
+- Deprecated `/v1/customers` in favor of `/v2/customers` with expanded schema
+- Updated auth to require `client_id` in all requests
+
+</Update>
+
+## API Version Changes
+
+Compare key API updates across versions. Migrate your integrations using these examples.
+
+<CodeGroup tabs="v2.3.0,v2.2.0">
+  ```javascript
+  // Loyalty+ tier promotion (new in v2.3.0)
+  const response = await fetch('/v2/loyalty/tiers/promote', {
+    method: 'POST',
+    headers: { 'Authorization': `Bearer ${token}` },
+    body: JSON.stringify({
+      customer_id: 'cust_12345',
+      tier: 'gold'
+    })
+  });
+  ```
+  ```javascript
+  // Legacy v2.2.0 endpoint (deprecated)
+  const response = await fetch('/v1/loyalty/promote', {
+    method: 'POST',
+    headers: { 'Authorization': `Bearer ${token}` },
+    body: JSON.stringify({ customer_id: 'cust_12345' })
+  });
+  ```
+</CodeGroup>
+
+## Stay Updated
+
+Follow these steps to receive notifications about new releases and documentation changes.
+
+<Steps>
+  <Step title="Subscribe to Updates" icon="bell">
+    Join the Capillary developer newsletter at [developers.capillarytech.com/subscribe](https://developers.capillarytech.com/subscribe).
+  </Step>
+  <Step title="Watch GitHub" icon="github">
+    Star our repositories for release notifications.
+  </Step>
+  <Step title="Check RSS" icon="rss">
+    Add `/changelog.xml` to your feed reader for automatic updates.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Enable webhooks in your Engage+ dashboard to get real-time alerts for product updates.
+</Callout>
+
+## Known Issues
+
+<ExpandableGroup>
+  <Expandable title="Insights+ Dashboard" default-open="true">
+    High-traffic queries may exceed `>10s` during peak hours (ETA: fixed in v2.3.1). Use async exports as workaround.
+  </Expandable>
+  <Expandable title="Data Platform Connectors">
+    Salesforce connector fails on custom objects `{custom_field}` (workaround: map to standard fields).
+  </Expandable>
+</ExpandableGroup>

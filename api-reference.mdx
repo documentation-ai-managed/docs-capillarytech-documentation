@@ -1,0 +1,155 @@
+---
+title: API Reference
+description: Comprehensive documentation on Capillary's APIs for integrating Loyalty+, Engage+, Insights+, and Data Platform into your applications.
+---
+
+## Overview
+
+Access Capillary's APIs to integrate Loyalty+, Engage+, Insights+, and Capillary Data Platform into your systems. These RESTful APIs use HTTPS and JSON payloads. Base URL: `https://api.capillarytech.com/v1`. Authenticate requests with API keys. Rate limits apply: `<1000` requests per minute per key.
+
+<Columns cols={2}>
+  <Card title="Loyalty+" icon="star" href="#loyalty-endpoints">
+    Manage customer points, rewards, and tiers.
+  </Card>
+  <Card title="Engage+" icon="message-circle" href="#engage-endpoints">
+    Send campaigns and track engagement.
+  </Card>
+  <Card title="Insights+" icon="bar-chart-3" href="#insights-endpoints">
+    Retrieve analytics and reports.
+  </Card>
+  <Card title="Data Platform" icon="database" href="#data-endpoints">
+    Query customer data and segments.
+  </Card>
+</Columns>
+
+## Authentication
+
+Generate an API key from your Capillary dashboard. Include it in the `Authorization` header as `Bearer {your_api_key}`.
+
+<Steps>
+  <Step title="Create API Key" icon="key">
+    Log in to Capillary dashboard &gt; Settings &gt; API Keys &gt; Generate New.
+  </Step>
+  <Step title="Test Key" icon="check-circle">
+    Use the key in a test request to `/v1/health`.
+  </Step>
+  <Step title="Rotate Keys" icon="refresh-cw">
+    Rotate keys monthly for security.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Store `{API_KEY}` securely. Never expose it in client-side code.
+</Callout>
+
+## Core Endpoints
+
+Use these endpoints across products. All support GET, POST, PUT, DELETE where applicable.
+
+<Tabs>
+  <Tab title="Loyalty+ Customers" icon="users">
+    Retrieve or create customer profiles.
+  </Tab>
+  <Tab title="Engage+ Campaigns" icon="mail">
+    Launch personalized campaigns.
+  </Tab>
+</Tabs>
+
+### Loyalty+ Customers Endpoint
+
+List customers with pagination.
+
+<Request tabs="cURL,JavaScript" show-lines="true">
+  ```bash
+  curl -X GET "https://api.capillarytech.com/v1/loyalty/customers?limit=10&page=1" \
+    -H "Authorization: Bearer {your_api_key}"
+  ```
+  ```javascript
+  const response = await fetch('https://api.capillarytech.com/v1/loyalty/customers?limit=10&page=1', {
+    headers: { 'Authorization': `Bearer ${API_KEY}` }
+  });
+  const data = await response.json();
+  ```
+</Request>
+
+<ParamField query="limit" param-type="integer" required="false">
+  Number of results per page (`1-100`).
+</ParamField>
+
+<ParamField query="page" param-type="integer" required="false">
+  Page number starting from `1`.
+</ParamField>
+
+<Response tabs="200">
+  ```json
+  {
+    "data": [
+      {
+        "id": "cust_123abc",
+        "name": "John Doe",
+        "points": 1500,
+        "tier": "gold"
+      }
+    ],
+    "total": 250,
+    "page": 1
+  }
+  ```
+</Response>
+
+<ResponseField name="data" field-type="array" required="true">
+  Array of customer objects.
+</ResponseField>
+
+<ResponseField name="total" field-type="integer">
+  Total customer count.
+</ResponseField>
+
+## Error Handling
+
+APIs return standard HTTP status codes. Common errors include:
+
+| Code | Message              | Handling Tip                  |
+|------|----------------------|-------------------------------|
+| 401  | Unauthorized         | Verify `{API_KEY}`.           |
+| 429  | Rate Limit Exceeded  | Implement exponential backoff.| 
+| 500  | Internal Server Error| Retry after `>5` minutes.     |
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  try {
+    const response = await fetch('/v1/loyalty/customers');
+    if (!response.ok) {
+      const error = await response.json();
+      console.error(`Error ${response.status}: ${error.message}`);
+    }
+  } catch (err) {
+    console.error('Network error:', err);
+  }
+  ```
+  ```python
+  import requests
+  try:
+      response = requests.get('/v1/loyalty/customers', headers={'Authorization': f'Bearer {API_KEY}'})
+      response.raise_for_status()
+  except requests.exceptions.HTTPError as err:
+      print(f"Error {response.status_code}: {response.json()['message']}")
+  ```
+</CodeGroup>
+
+<Expandable title="Advanced Error Codes" default-open="false">
+  - `422 Unprocessable Entity`: Invalid JSON payload.
+  - `403 Forbidden`: Insufficient permissions for endpoint.
+</Expandable>
+
+```mermaid
+sequenceDiagram
+  participant Client
+  participant API
+  participant DB
+  Client->>API: GET /loyalty/customers
+  API->>DB: Query customers
+  DB-->>API: Data
+  API-->>Client: JSON Response
+  Note over Client,API: 200 OK
+```
